@@ -12,7 +12,7 @@ Open to software engineering and ML research roles · Islamabad, Pakistan
 
 [**Email**](mailto:hamzaafzal.contact@gmail.com) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/hamza-afzal-754856253/) &nbsp;·&nbsp; [**Portfolio**](https://hamza2-2.github.io)
 
-[Final-year&nbsp;project](#semantic-aware-digital-twin)&nbsp;| [Featured&nbsp;projects](#featured-projects)&nbsp;| [More&nbsp;projects](#more-projects)&nbsp;| [Toolkit](#toolkit)
+[Final-year&nbsp;project](#user-content-semantic-aware-digital-twin)&nbsp;| [Featured&nbsp;projects](#user-content-featured-projects)&nbsp;| [More&nbsp;projects](#user-content-more-projects)&nbsp;| [Toolkit](#user-content-toolkit)
 
 </div>
 
