@@ -1,130 +1,70 @@
-<div align="center">
-
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/header-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/header-dark.svg">
-  <img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/header-light.svg" width="100%" alt="Hamza Afzal. Machine learning and software engineering.">
-</picture>
-
-### I build machine learning models and the applications that put them to use.
-
-Open to software engineering and ML research roles · Islamabad, Pakistan
-
-[**Email**](mailto:hamzaafzal.contact@gmail.com) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/hamza-afzal-754856253/) &nbsp;·&nbsp; [**Portfolio**](https://hamza2-2.github.io)
-
-[Final-year&nbsp;project](#user-content-semantic-aware-digital-twin)&nbsp;| [Featured&nbsp;projects](#user-content-featured-projects)&nbsp;| [More&nbsp;projects](#user-content-more-projects)&nbsp;| [Toolkit](#user-content-toolkit)
-
-</div>
-
-## Semantic-Aware Digital Twin
-
-**Final-year project** · [View repository](https://github.com/Hamza2-2/Semantic-Aware-Digital-Twin-Through-Mutli-Modal-Scene-Classificaiton-and-Event-Detection)
-
-An emergency monitoring system for city spaces. It reads video and audio, identifies the scene, flags incidents and shows first responders where to go.
-
-<p>
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/system-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/system-dark.svg">
-  <img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/system-light.svg" width="100%" alt="System diagram. A Flutter desktop app sends video and audio to a Flask inference service, where R(2+1)D-18 and CNN-14 or PaSST outputs are combined by late fusion into scene classes and events. The app also uses a Node.js and Express API backed by MongoDB, and OpenStreetMap with OSRM for maps and routes.">
-</picture>
+<p align="center">
+<a href="https://hamza2-2.github.io"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/hero-mobile.svg"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/hero.svg" width="840" alt="Hamza Afzal. Machine learning and software engineering. Open to software engineering and ML research roles. Islamabad, Pakistan."></picture></a>
 </p>
 
-- **Flexible input:** uploaded files, the laptop camera and microphone, or network cameras (DroidCam, IP Webcam, RTSP)
-- **Scene recognition:** 10 urban scenes from video, audio, or both combined through late fusion
-- **Multi-scene analysis:** splits a clip into segments and classifies each one
-- **Incident detection:** 9 emergency types from video actions, filtered by scene and rated by severity
-- **Responder tools:** dashboard, incident map with driving routes, and prediction history with charts
+<p align="center">
+<a href="mailto:hamzaafzal.contact@gmail.com"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/contact-email.svg" width="410" alt="Gmail: hamzaafzal.contact@gmail.com"></a>
+<a href="https://www.linkedin.com/in/hamza-afzal-754856253/"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/contact-linkedin.svg" width="410" alt="LinkedIn: in/hamza-afzal-754856253"></a>
+<a href="https://github.com/Hamza2-2?tab=repositories"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/contact-github.svg" width="410" alt="GitHub: All repositories"></a>
+<a href="https://hamza2-2.github.io"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/contact-portfolio.svg" width="410" alt="Portfolio: hamza2-2.github.io"></a>
+</p>
 
-**Accuracy:** 94%&nbsp;video&nbsp;(R(2+1)D-18) · 88.13%&nbsp;audio&nbsp;(PaSST)
+<p align="center">
+<a href="#user-content-ai"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/nav-ai.svg" width="140" alt="AI &amp; security"></a>
+<a href="#user-content-apps"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/nav-apps.svg" width="140" alt="Web &amp; mobile"></a>
+<a href="#user-content-systems"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/nav-systems.svg" width="140" alt="Systems &amp; games"></a>
+<a href="#user-content-stack"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/nav-stack.svg" width="140" alt="Tech stack"></a>
+</p>
 
-`Flutter` `PyTorch` `Flask` `Node.js` `Express` `MongoDB` `OpenStreetMap`
+<h3 align="center"><a href="#user-content-ai" name="ai"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/section-ai.svg" width="410" alt="AI and security"></a></h3>
 
-## Featured projects
+<p align="center">
+<a href="https://github.com/Hamza2-2/Semantic-Aware-Digital-Twin-Through-Mutli-Modal-Scene-Classificaiton-and-Event-Detection"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-digital-twin.svg" width="410" alt="Semantic-Aware Digital Twin. Spots emergencies in city video and sound and maps them. Accuracy: 94% video, 88.13% audio. Built with Flutter, PyTorch, Flask. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/LLM-Security-Gateway"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-llm-gateway.svg" width="410" alt="LLM Security Gateway. Checks AI prompts for attacks and private data, then allows, masks or blocks them. Built with Python, Presidio, Flask. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Electricity-Theft-Detection-ANN-FL"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-electricity-theft.svg" width="410" alt="Electricity Theft Detection. Grades how suspicious a customer&#x27;s electricity use looks and explains why. Built with PyTorch, scikit-learn, Python. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Taste-AI-Smart-Food-Recommendation-Flutter-Application"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-taste-ai.svg" width="410" alt="Taste AI. A recipe app that suggests dishes from your ingredients, tastes or nutrition targets. Built with Flutter, Django, scikit-learn. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Image-Caption-Generation-AI"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-image-captioning.svg" width="410" alt="Image Captioning. Writes a short sentence that describes what a picture shows. Built with TensorFlow, Keras, Python. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Emotion-Classification-AI"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-emotion-recognition.svg" width="410" alt="Emotion Recognition. Reads seven facial emotions from a webcam or a photo. Built with TensorFlow, OpenCV, Python. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Spam-Classification"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-spam-filter.svg" width="410" alt="SMS Spam Filter. Sorts text messages into spam and genuine ones. Accuracy: 97%. Built with scikit-learn, pandas, Python. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Threat-Detection-in-Roman-Urdu-from-YouTube-and-Reddit-Comments"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-roman-urdu.svg" width="410" alt="Roman Urdu Threat Flagging. Uses keywords to flag threats in YouTube and Reddit comments written in Roman Urdu. Built with Python, pandas, Reddit API. View code on GitHub."></a>
+</p>
 
-### [LLM Security Gateway](https://github.com/Hamza2-2/LLM-Security-Gateway)
+<h3 align="center"><a href="#user-content-apps" name="apps"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/section-apps.svg" width="410" alt="Web and mobile"></a></h3>
 
-Screens prompts for injection attempts and personal data before they reach a language model.
+<p align="center">
+<a href="https://github.com/Hamza2-2/Sattar-Baksh-Cafe-and-Barista"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-coffee-store.svg" width="410" alt="Sattar Baksh Café. A coffee shop website with a cart, wishlist, guest checkout and an admin dashboard. Built with React, Express, MySQL. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Mobile-Application-Development-MAD"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-flutter-apps.svg" width="410" alt="Flutter Practice Apps. Fifteen small mobile apps built to practise layouts, input, gestures and animation. Built with Flutter, Dart. View code on GitHub."></a>
+</p>
 
-**Prompt** → injection scoring → PII analysis → policy → **allow, mask or block**
+<h3 align="center"><a href="#user-content-systems" name="systems"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/section-systems.svg" width="410" alt="Systems, hardware and games"></a></h3>
 
-- Custom detectors for Pakistani CNIC numbers, API keys and internal IDs
-- REST API for other applications, plus a desktop interface for testing
-- Evaluation script with 15 test scenarios covering allow, mask and block decisions
+<p align="center">
+<a href="https://github.com/Hamza2-2/Compiler-Construction-Classroom-Language-CL"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-compiler.svg" width="410" alt="Classroom Language Compiler. Parses a teaching language, checks its meaning and produces intermediate code. Built with Java, JavaCC. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/College-Centric-Proprietary-Network"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-campus-network.svg" width="410" alt="Campus Network Design. A simulated college network that joins two routing protocols, with DHCP and DNS. Built with Packet Tracer, DHCP, DNS. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/SecureSmart-Locker-IoT-Enabled-Security-System-with-Web-Interface-Digital-Logic-Design-DLD"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-smart-locker.svg" width="410" alt="Smart Locker. A locker you open by keypad or web page, with a buzzer alarm for wrong codes. Built with Arduino, ESP8266, C++. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/java-socket-client-server"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-java-sockets.svg" width="410" alt="Java Socket Messaging. A client sends messages to a server over TCP and receives a reply for each one. Built with Java, Sockets. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Wordscapes"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-wordscapes.svg" width="410" alt="Wordscapes. A terminal word puzzle where you build dictionary words from shuffled letters. Built with C++. View code on GitHub."></a>
+<a href="https://github.com/Hamza2-2/Pokemon-Game"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/card-pokemon-battle.svg" width="410" alt="Pokémon Battle. Turn-based battles in the terminal, against a friend or the computer. Built with C++. View code on GitHub."></a>
+</p>
 
-`Python` `Microsoft Presidio` `Flask` `Tkinter`
+<h3 align="center"><a href="#user-content-stack" name="stack"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/section-stack.svg" width="410" alt="Tech stack"></a></h3>
 
-### [Electricity Theft Detection](https://github.com/Hamza2-2/Electricity-Theft-Detection-ANN-FL)
+<p align="center">
+<a href="https://github.com/Hamza2-2?tab=repositories"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-languages-mobile.svg"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-languages.svg" width="830" alt="Languages: Python, C++, Java, Dart, JavaScript, HTML5, CSS3, SQL"></picture></a>
+</p>
 
-Helps a utility decide which customers to inspect.
+<p align="center">
+<a href="https://github.com/Hamza2-2?tab=repositories"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-ai-mobile.svg"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-ai.svg" width="830" alt="AI and data: PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, NumPy, pandas, spaCy"></picture></a>
+</p>
 
-- A neural network reads 1,034 days of consumption and estimates the probability of theft
-- Fuzzy rules combine that estimate with usage patterns into five suspicion grades
-- Each result explains its reasons and recommends an action
-- Desktop demo, with SVM and Random Forest baselines for comparison
+<p align="center">
+<a href="https://github.com/Hamza2-2?tab=repositories"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-web-mobile.svg"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-web.svg" width="830" alt="Web and mobile: React, Vite, Tailwind, Node.js, Express, Flask, Django, Flutter"></picture></a>
+</p>
 
-`PyTorch` `scikit-fuzzy` `scikit-learn` `Tkinter`
+<p align="center">
+<a href="https://github.com/Hamza2-2?tab=repositories"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-tools-mobile.svg"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/stack-tools.svg" width="830" alt="Data, hardware and tools: MongoDB, MySQL, Git, GitHub, Jupyter, Arduino, ESP8266, Cisco"></picture></a>
+</p>
 
-### [Content Review Prioritisation](https://github.com/Hamza2-2/flyrank-ai-internship)
-
-Tells a content editor which web pages to review first.
-
-- Ranked review queue with reason codes that explain each priority
-- Compares a rule-based method with machine learning models on unseen clients
-- Built on 30,000 anonymised pages
-- REST API with 12 integration tests and a [published write-up](https://hamza2-2.github.io/flyrank-ai-internship/)
-
-`Python` `scikit-learn` `REST API`
-
-### [Taste AI](https://github.com/Hamza2-2/Taste-AI-Smart-Food-Recommendation-Flutter-Application)
-
-A recipe app that suggests what to cook.
-
-- Recommendations from your ingredients and flavour preferences
-- Recommendations from calorie and nutrient targets
-- Accounts with OTP password reset
-
-`Flutter` `Django` `scikit-learn`
-
-### [Sattar Baksh Café](https://github.com/Hamza2-2/Sattar-Baksh-Cafe-and-Barista)
-
-An online storefront for a coffee shop.
-
-- Product search, filters, cart, wishlist and guest checkout
-- Customer accounts with profile and purchase history
-- Admin dashboard for managing products and orders
-
-`React` `Express` `MySQL`
-
-## More projects
-
-| Project | What it does |
-|:--|:--|
-| [**SMS Spam Filter**](https://github.com/Hamza2-2/Spam-Classification) | Naive Bayes classifier with a desktop interface. **97% accuracy** |
-| [**Emotion Recognition**](https://github.com/Hamza2-2/Emotion-Classification-AI) | ResNet50 reads 7 emotions from a webcam or still images |
-| [**Image Captioning**](https://github.com/Hamza2-2/Image-Caption-Generation-AI) | VGG16 and an LSTM write captions, trained on Flickr8k |
-| [**Roman Urdu Threat Flagging**](https://github.com/Hamza2-2/Threat-Detection-in-Roman-Urdu-from-YouTube-and-Reddit-Comments) | Keyword labelling of YouTube and Reddit comments |
-| [**Classroom Language Compiler**](https://github.com/Hamza2-2/Compiler-Construction-Classroom-Language-CL) | JavaCC parser, semantic checks and three-address code |
-| [**Campus Network Design**](https://github.com/Hamza2-2/College-Centric-Proprietary-Network) | RIPv2, EIGRP, DHCP and DNS in Packet Tracer |
-| [**Smart Locker**](https://github.com/Hamza2-2/SecureSmart-Locker-IoT-Enabled-Security-System-with-Web-Interface-Digital-Logic-Design-DLD) | Arduino and ESP8266 lock with keypad and web control |
-| [**Java Sockets**](https://github.com/Hamza2-2/java-socket-client-server) | TCP client and server |
-| [**Flutter Collection**](https://github.com/Hamza2-2/Mobile-Application-Development-MAD) | 15 mobile practice apps |
-| [**Wordscapes**](https://github.com/Hamza2-2/Wordscapes) | Word puzzle game in C++ |
-| [**Pokémon Battle**](https://github.com/Hamza2-2/Pokemon-Game) | Battle game in C++ |
-
-## Toolkit
-
-| Area | Tools |
-|:--|:--|
-| **Languages** | Python · C++ · C · Java · Dart · JavaScript · SQL |
-| **Machine learning** | PyTorch · TensorFlow · Keras · scikit-learn · OpenCV |
-| **Web and mobile** | React · Node.js · Express · Flask · Django · Flutter |
-| **Data and tools** | MongoDB · MySQL · Git · Arduino |
-
----
-
-<div align="center">
-
-Working on machine learning or software? [**Send me an email.**](mailto:hamzaafzal.contact@gmail.com)
-
-</div>
+<p align="center">
+<a href="mailto:hamzaafzal.contact@gmail.com"><img src="https://raw.githubusercontent.com/Hamza2-2/Hamza2-2/main/assets/contact-email.svg" width="410" alt="Gmail: hamzaafzal.contact@gmail.com"></a>
+</p>
