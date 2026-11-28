@@ -1,11 +1,19 @@
 HOW TO CHANGE YOUR PROFILE AND PORTFOLIO
 
 What each file does
-  build_profile.py     Holds your projects, tech stack and contacts.
-                       Makes the GitHub profile pictures and README.md.
-  build_portfolio.py   Makes the website file index.html.
+  build_profile.py     Holds your featured projects, tech stack and contacts.
+                       Makes the GitHub profile pictures (light, dark and
+                       phone versions) and README.md.
+  build_portfolio.py   Holds your About text, experience and certificates.
+                       Makes the website file index.html.
                        It reads projects and tech stack from build_profile.py.
   fonts, icons         Files the two scripts need.
+  preview              Copies for looking at the pages on this computer.
+                       It is not published.
+
+Your photo
+  The website shows portfolio-site/assets/profile.jpg.
+  To change it, replace that file with another square picture of the same name.
 
 One-time setup on a new computer
   1. Install Python 3.10 or newer and Node.js.
@@ -15,10 +23,13 @@ One-time setup on a new computer
      next to the "github-profile" folder.
 
 Make a change
-  1. Open build_profile.py and edit the list you want (PROJECTS, STACK, CONTACTS).
+  1. Open the script and edit the list you want:
+        build_profile.py     PROJECTS, STACK, CONTACTS
+        build_portfolio.py   EXPERIENCE, CERTIFICATES, COURSES, ABOUT
   2. Inside this folder run:
         python build_profile.py
         python build_portfolio.py
   3. Publish each of the two repositories with git (commit, then push).
+     In portfolio-site include the "assets" folder.
 
 Do not edit README.md or index.html by hand. The scripts overwrite them.
