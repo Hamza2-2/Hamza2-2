@@ -1,0 +1,7 @@
+# Generated or downloaded files
+preview/
+web/node_modules/
+web/page.html
+web/input.css
+web/output.css
+__pycache__/
