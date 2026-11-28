@@ -1,5 +1,5 @@
-Brand logos come from Simple Icons (CC0 1.0). Each logo remains the trademark of its owner.
-Line icons come from Lucide, under the licence below.
+Brand logos: Simple Icons (CC0 1.0). Each logo remains the trademark of its owner.
+Line icons: Lucide, licence below.
 
 ISC License
 
