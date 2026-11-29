@@ -27,11 +27,11 @@ SITE = "https://hamza2-2.github.io"
 EMAIL = "hamzaafzal.contact@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/hamza-afzal-754856253/"
 
-# One indigo accent on neutrals that match GitHub's light and dark pages
+# One indigo accent on neutral greys that match GitHub's light and dark pages; every fill is solid
 LIGHT = dict(card="#ffffff", panel="#f6f8fa", line="#d1d9e0", ink="#1f2328", body="#59636e",
-             accent="#4338ca", tint="#eef2ff", edge="#c7d2fe", primary="#4f46e5", white="#ffffff")
+             accent="#4338ca", tile="#1f2328", primary="#4f46e5", white="#ffffff")
 DARK = dict(card="#151b23", panel="#0d1117", line="#3d444d", ink="#f0f6fc", body="#9198a1",
-            accent="#a5b4fc", tint="#21264a", edge="#434a8f", primary="#4f46e5", white="#ffffff")
+            accent="#818cf8", tile="#3d444d", primary="#4f46e5", white="#ffffff")
 
 # Image widths: one wide card or two halves fill the same 836px row
 CARD_WIDTH = 276
@@ -78,7 +78,7 @@ TOKENS = re.compile(r'"[^"]*"|[A-Za-z]+|\s+|[^\sA-Za-z"]')
 
 # Contact cards: file name, icon, title, text, link, main button
 CONTACTS = [
-    ("portfolio", "lu:globe", "Portfolio", "hamza2-2.github.io", SITE, True),
+    ("portfolio", "oc:globe", "Portfolio", "hamza2-2.github.io", SITE, True),
     ("email", "si:gmail", "Email", EMAIL, f"mailto:{EMAIL}", False),
     ("linkedin", "si:linkedin", "LinkedIn", "in/hamza-afzal-754856253", LINKEDIN, False),
 ]
@@ -104,29 +104,29 @@ STACK = [
 # Featured projects, the first one is shown wide
 PY = ("si:python", "Python")
 PROJECTS = [
-    dict(slug="digital-twin", icon="radar", title="Semantic-Aware Digital Twin", badge="Final year project",
+    dict(slug="digital-twin", title="Semantic-Aware Digital Twin",
          repo="Semantic-Aware-Digital-Twin-Through-Mutli-Modal-Scene-Classificaiton-and-Event-Detection",
          text="Spots emergencies in city video and sound and maps them. Accuracy: 94% video, 88.13% audio.",
          flow=["Video and audio", "Classify the scene", "Alert on a map"],
          tech=[("si:flutter", "Flutter"), ("si:pytorch", "PyTorch"), ("si:flask", "Flask")]),
-    dict(slug="llm-gateway", icon="shield-check", title="LLM Security Gateway", repo="LLM-Security-Gateway",
+    dict(slug="llm-gateway", title="LLM Security Gateway", repo="LLM-Security-Gateway",
          text="Checks AI prompts for attacks and private data, then allows, masks or blocks them.",
          flow=["Prompt", "Safety checks", "Allow, mask or block"],
-         tech=[PY, ("lu:shield-check", "Presidio"), ("si:flask", "Flask")]),
-    dict(slug="electricity-theft", icon="zap", title="Electricity Theft Detection",
+         tech=[PY, ("oc:shield", "Presidio"), ("si:flask", "Flask")]),
+    dict(slug="electricity-theft", title="Electricity Theft Detection",
          repo="Electricity-Theft-Detection-ANN-FL",
          text="Grades how suspicious a customer's electricity use looks and explains why.",
          flow=["Usage records", "Suspicion grade", "Reasons shown"],
          tech=[("si:pytorch", "PyTorch"), ("si:scikitlearn", "scikit-learn"), PY]),
-    dict(slug="taste-ai", icon="chef-hat", title="Taste AI",
+    dict(slug="taste-ai", title="Taste AI",
          repo="Taste-AI-Smart-Food-Recommendation-Flutter-Application",
          text="A recipe app that suggests dishes from your ingredients, tastes or nutrition targets.",
          flow=["Ingredients or targets", "Recipe matching", "Suggested dishes"],
          tech=[("si:flutter", "Flutter"), ("si:django", "Django"), ("si:scikitlearn", "scikit-learn")]),
-    dict(slug="coffee-store", icon="coffee", title="Sattar Baksh Café", repo="Sattar-Baksh-Cafe-and-Barista",
+    dict(slug="coffee-store", title="Sattar Baksh Café", repo="Sattar-Baksh-Cafe-and-Barista",
          text="A coffee shop website with a cart, wishlist, guest checkout and an admin dashboard.",
          flow=["Menu", "Cart and checkout", "Admin dashboard"],
-         tech=[("si:react", "React"), ("si:express", "Express"), ("lu:database", "MySQL")]),
+         tech=[("si:react", "React"), ("si:express", "Express"), ("si:mysql", "MySQL")]),
 ]
 
 # Brand colours
@@ -301,10 +301,9 @@ class Canvas:
             self.add(f'<g transform="translate({num(x + left)} {num(y + top)}) scale({scale:.3f})" '
                      f'style="fill:{paint(colour)}">{body}</g>')
         else:
-            body = " ".join(re.search(r"<svg[^>]*>(.*)</svg>", source, re.S).group(1).split())
-            self.add(f'<g transform="translate({num(x)} {num(y)}) scale({scale:.3f})" '
-                     f'style="fill:none;stroke:{paint(colour or "accent")}" stroke-width="1.9" '
-                     f'stroke-linecap="round" stroke-linejoin="round">{body}</g>')
+            body = "".join(f'<path d="{d}"/>' for d in re.findall(r'<path d="([^"]+)"', source))
+            self.add(f'<g transform="translate({num(x)} {num(y)}) scale({size / 16:.3f})" '
+                     f'style="fill:{paint(colour or "accent")}">{body}</g>')
 
     # Write light, dark or phone files; the phone file follows the device theme itself
     def save(self, name, modes=("light", "dark")):
@@ -332,8 +331,7 @@ def tech_list(tech):
 
 
 def project_alt(p):
-    badge = f"{p['badge']}. " if p.get("badge") else ""
-    return (f"{p['title']}. {badge}{p['text']} How it works: {', then '.join(p['flow'])}. "
+    return (f"{p['title']}. {p['text']} How it works: {', then '.join(p['flow'])}. "
             f"Built with {tech_list(p['tech'])}. View code.")
 
 
@@ -400,11 +398,7 @@ def intro(f, phone):
     edge = PHONE_EDGE if phone else 0
     left, inner, mid = 3 + edge, width - 6 - 2 * edge, width / 2
     c = Canvas(width, height, INTRO_ALT)
-    c.add('<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">'
-          '<circle cx="3" cy="3" r="1" style="fill:var(--line)"/></pattern></defs>')
     c.rect(left, 3, inner, height - 6, "card", "line", rx=16)
-    c.add(f'<rect x="{num(left + 6)}" y="9" width="{num(inner - 12)}" height="{height - 18}" fill="url(#dots)" '
-          f'opacity="0.6"/>')
     c.add('<g class="rise">')
     if phone:
         c.text(f["bold"], "Machine learning and", mid, 40, 19, "ink", "middle", inner - 20)
@@ -415,7 +409,7 @@ def intro(f, phone):
             c.text(f["regular"], line, mid, y, 12.5, "body", "middle", 244)
             y += 18
         place = f["regular"].width(LOCATION, 12.5) + 18
-        c.icon("lu:map-pin", mid - place / 2, y - 3, 13)
+        c.icon("oc:location", mid - place / 2, y - 3, 13)
         c.text(f["regular"], LOCATION, mid - place / 2 + 18, y + 8, 12.5, "body")
     else:
         c.text(f["bold"], "Machine learning and", 30, 68, 29, "ink", limit=370)
@@ -423,7 +417,7 @@ def intro(f, phone):
         c.rect(30, 121, 78, 4, "primary", rx=2, extra=' class="grow"')
         for i, line in enumerate(f["regular"].wrap(SUMMARY, 14, 340)):
             c.text(f["regular"], line, 30, 152 + i * 21, 14, "body", limit=370)
-        c.icon("lu:map-pin", 30, 192, 15)
+        c.icon("oc:location", 30, 192, 15)
         c.text(f["regular"], LOCATION, 51, 204.5, 13.5, "body")
     c.add("</g>")
     if phone:
@@ -438,32 +432,28 @@ def contact_card(f, slug, icon, title, text, main):
     c = Canvas(CARD_WIDTH, 62, f"{title}: {text}")
     ink, body, accent = ("white", "white", "white") if main else ("ink", "body", "accent")
     c.rect(3, 3, 270, 56, "primary" if main else "card", None if main else "line", rx=14)
-    c.rect(13, 14, 34, 34, "white" if main else "tint", rx=10, extra=' opacity="0.18"' if main else "")
-    c.icon(icon, 21, 22, 18, accent if main or icon.startswith("lu:") else None)
+    c.rect(13, 14, 34, 34, "white" if main else "panel", None if main else "line", rx=8)
+    c.icon(icon, 21, 22, 18, "primary" if main else None)
     c.text(f["bold"], title, 58, 28, 13, ink)
     c.text(f["regular"], text, 58, 46, 11.5, body, limit=190)
     c.add('<g class="nudge">')
-    c.icon("lu:arrow-up-right", 249, 14, 14, accent)
+    c.icon("oc:arrow-up-right", 249, 14, 14, accent)
     c.add("</g>")
     c.save(f"contact-{slug}")
 
 
-# Section title: indigo pill with a count between two lines
-def banner(f, slug, title, count, icon, phone):
+# Section title: solid indigo label between two lines
+def banner(f, slug, title, icon, phone):
     width = PHONE_WIDTH if phone else ROW_WIDTH
     edge = PHONE_EDGE if phone else 0
     c = Canvas(width, 56, title)
-    label = f["bold"].width(title, 14)
-    chip = f["bold"].width(str(count), 11.5) + 16
-    pill = 40 + label + 10 + chip + 9
-    x = (width - pill) / 2
+    box = 40 + f["bold"].width(title, 14) + 18
+    x = (width - box) / 2
     c.rect(edge + 3, 27.5, x - edge - 17, 1.5, "line", rx=0.75, extra=' class="draw to-left"')
-    c.rect(x + pill + 14, 27.5, width - edge - x - pill - 17, 1.5, "line", rx=0.75, extra=' class="draw to-right"')
-    c.rect(x, 10, pill, 36, "primary", rx=18)
-    c.icon(f"lu:{icon}", x + 16, 20, 16, "white")
+    c.rect(x + box + 14, 27.5, width - edge - x - box - 17, 1.5, "line", rx=0.75, extra=' class="draw to-right"')
+    c.rect(x, 10, box, 36, "primary", rx=8)
+    c.icon(f"oc:{icon}", x + 16, 20, 16, "white")
     c.text(f["bold"], title, x + 40, 33, 14, "white")
-    c.rect(x + 50 + label, 19, chip, 18, "white", rx=9, extra=' opacity="0.2"')
-    c.text(f["bold"], str(count), x + 50 + label + chip / 2, 32, 11.5, "white", "middle")
     c.save(f"banner-{slug}", ("phone",) if phone else ("light", "dark"))
 
 
@@ -481,9 +471,9 @@ def stack_card(f, slug, title, items, phone):
     c = Canvas(width, height, f"{title}: {tech_list(items)}")
     c.rect(left, 3, inner, height - 6, "card", "line", rx=14)
     c.add(f'<path d="M{num(left + .5)} 17 a13.5 13.5 0 0 1 13.5 -13.5 h{num(inner - 28)} a13.5 13.5 0 0 1 '
-          f'13.5 13.5 v27 h-{num(inner - 1)} z" style="fill:var(--tint)"/>')
-    c.text(f["bold"], title, left + side + 2, 29, 13.5 if phone else 15, "accent")
-    c.rect(left + inner - side - 34, 22, 34, 3.5, "primary", rx=1.75, extra=' class="grow"')
+          f'13.5 13.5 v27 h-{num(inner - 1)} z" style="fill:var(--primary)"/>')
+    c.text(f["bold"], title, left + side + 2, 29, 13.5 if phone else 15, "white")
+    c.rect(left + inner - side - 34, 22, 34, 3.5, "white", rx=1.75, extra=' class="grow"')
     for i, (key, name) in enumerate(items):
         row_number, column = divmod(i, 4)
         in_row = min(4, len(items) - row_number * 4)
@@ -499,29 +489,34 @@ def stack_card(f, slug, title, items, phone):
     c.save(f"stack-{slug}", ("phone",) if phone else ("light", "dark"))
 
 
-# Three step strip: each step lights up and a dot travels to the next
+# Three step strip: each step turns solid indigo and a dot travels to the next
 def flow_strip(c, f, steps, x, y, width, height, gap, size):
     box = (width - 2 * gap) / 3
     middle = y + height / 2
     travel = gap - 8
     c.css.append(
-        f"@keyframes step{{0%{{opacity:0}}5%,22%{{opacity:1}}30%,100%{{opacity:0}}}}"
-        f".ring{{animation:step {STEPS}s ease-in-out infinite}}.s1{{animation-delay:2.1s}}.s2{{animation-delay:4.2s}}"
-        f"@keyframes pass{{0%{{opacity:0;transform:translateX(0)}}2%{{opacity:1}}"
-        f"13%{{opacity:1;transform:translateX({travel:.1f}px)}}15%,100%{{opacity:0;transform:translateX({travel:.1f}px)}}}}"
-        f".dot{{animation:pass {STEPS}s ease-in-out infinite}}.d0{{animation-delay:1.35s}}.d1{{animation-delay:3.45s}}")
+        f"@keyframes step{{0%{{opacity:0}}5%{{opacity:1}}30%,100%{{opacity:0}}}}"
+        f".ring{{animation:step {STEPS}s step-end infinite}}.s1{{animation-delay:2.1s}}.s2{{animation-delay:4.2s}}"
+        f"@keyframes pass{{0%{{opacity:1;transform:translateX(0)}}13%{{opacity:1;transform:translateX({travel:.1f}px)}}"
+        f"13.1%,100%{{opacity:0;transform:translateX({travel:.1f}px)}}}}"
+        f".dot{{animation:pass {STEPS}s linear infinite}}.d0{{animation-delay:1.35s}}.d1{{animation-delay:3.45s}}")
     for i, label in enumerate(steps):
         left = x + i * (box + gap)
-        c.rect(left, y, box, height, "tint", "edge", rx=9)
-        c.rect(left, y, box, height, "none", "primary", rx=9, extra=f' stroke-width="1.8" class="ring s{i}"')
         lines = f["regular"].wrap(label, size, box - 8)
         if len(lines) > 2:
             raise SystemExit(f"step is too long: {label}")
-        for n, line in enumerate(lines):
-            c.text(f["regular"], line, left + box / 2, middle + size * .36 + (n - (len(lines) - 1) / 2) * (size + 2),
-                   size, "ink", "middle", box - 4)
+        for active in (False, True):
+            if active:
+                c.add(f'<g class="ring s{i}">')
+            c.rect(left, y, box, height, "primary" if active else "panel", "primary" if active else "line", rx=8)
+            for n, line in enumerate(lines):
+                c.text(f["regular"], line, left + box / 2,
+                       middle + size * .36 + (n - (len(lines) - 1) / 2) * (size + 2),
+                       size, "white" if active else "ink", "middle", box - 4)
+            if active:
+                c.add("</g>")
         if i < 2:
-            c.rect(left + box + 3, middle - 1, gap - 6, 2, "edge", rx=1)
+            c.rect(left + box + 3, middle - 1, gap - 6, 2, "line", rx=1)
             c.add(f'<circle cx="{num(left + box + 4)}" cy="{num(middle)}" r="3.5" class="dot d{i}" '
                   f'style="fill:var(--primary)"/>')
 
@@ -544,14 +539,12 @@ def project_card(f, p, size):
     c = Canvas(width, height, project_alt(p))
     c.rect(left, 3, inner, height - 6, "card", "line", rx=14)
     c.add('<g class="rise">')
-    c.rect(left + 12, 16, 36, 36, "tint", rx=10)
-    c.icon(f"lu:{p['icon']}", left + 21, 25, 18)
-    badge = p.get("badge")
-    badge_width = f["bold"].width(badge, 11) + 22 if badge else 0
+    c.rect(left + 12, 16, 36, 36, "tile", rx=8)
+    c.icon("oc:repo", left + 21, 25, 18, "white")
     title = f["bold"].wrap(p["title"], 13.5 if phone else 15, inner - 74)
     for i, line in enumerate(title):
         c.text(f["bold"], line, left + 58, (39.5 if len(title) == 1 else 31) + i * 17, 13.5 if phone else 15, "ink",
-               limit=inner - 68 - (0 if phone else badge_width))
+               limit=inner - 68)
     for i, line in enumerate(lines):
         c.text(f["regular"], line, left + 14, 74 + i * 18, 12.5, "body", limit=inner - 24)
     c.add("</g>")
@@ -560,8 +553,10 @@ def project_card(f, p, size):
     c.rect(left + 14, foot, inner - 28, 1, "line", rx=0)
     x = left + 14
     for icon, label in p["tech"]:
-        c.icon(icon, x, foot + 15, 13, "accent" if icon.startswith("lu:") else None)
-        x += 17 + c.text(f["regular"], label, x + 17, foot + 26, 11.5, "ink") + 12
+        slot = 24 if icon == "si:mysql" else 13
+        c.icon(icon, x + (slot - 13) / 2, foot + 15, 13, "ink" if icon.startswith("oc:") else None,
+               wide=slot if slot > 13 else None)
+        x += slot + 4 + c.text(f["regular"], label, x + slot + 4, foot + 26, 11.5, "ink") + 12
     button_top = foot + (40 if phone else 7)
     button_left = right - 14 - 96
     if x - 12 > (right - 12 if phone else button_left - 8):
@@ -569,12 +564,8 @@ def project_card(f, p, size):
     c.rect(button_left, button_top, 96, 29, "primary", rx=14.5)
     c.text(f["bold"], "View code", button_left + 14, button_top + 19, 11.5, "white")
     c.add('<g class="nudge">')
-    c.icon("lu:arrow-up-right", button_left + 74, button_top + 8.5, 12, "white")
+    c.icon("oc:arrow-up-right", button_left + 74, button_top + 8.5, 12, "white")
     c.add("</g>")
-    if badge:
-        at = (left + 14, button_top + 3.5) if phone else (right - 14 - badge_width, 22)
-        c.rect(at[0], at[1], badge_width, 22, "tint", "edge", rx=11)
-        c.text(f["bold"], badge, at[0] + badge_width / 2, at[1] + 15, 11, "accent", "middle")
     c.save(f"project-{p['slug']}", ("phone",) if phone else ("light", "dark"))
 
 
@@ -588,16 +579,14 @@ def projects_button(f):
     c.icon("si:github", start, 19, 18, "white")
     c.text(f["bold"], label, start + 28, 33, 14, "white")
     c.add('<g class="nudge">')
-    c.icon("lu:arrow-up-right", start + 36 + text, 20.5, 15, "white")
+    c.icon("oc:arrow-up-right", start + 36 + text, 20.5, 15, "white")
     c.add("</g>")
     c.save("button-projects", ("light",))
 
 
-# Section titles: file name, title, count, icon
+# Section titles: file name, title, icon
 def sections():
-    tools = sum(len(items) for *_, items in STACK)
-    return [("stack", "Tech stack", tools, "layers"),
-            ("projects", "Featured projects", len(PROJECTS), "folder-git-2")]
+    return [("stack", "Tech stack", "tools"), ("projects", "Featured projects", "repo")]
 
 
 # README helpers
@@ -650,11 +639,12 @@ def readme():
 def check_colours():
     for name, theme in (("light", LIGHT), ("dark", DARK)):
         for fore in ("ink", "body", "accent"):
-            for back in ("card", "panel", "tint"):
+            for back in ("card", "panel"):
                 if contrast(theme[fore], theme[back]) < 4.5:
                     raise SystemExit(f"{name}: {fore} on {back} is below 4.5:1")
-        if contrast(theme["white"], theme["primary"]) < 4.5:
-            raise SystemExit(f"{name}: white on the button is below 4.5:1")
+        for back in ("primary", "tile"):
+            if contrast(theme["white"], theme[back]) < 4.5:
+                raise SystemExit(f"{name}: white on {back} is below 4.5:1")
 
 
 # Build everything
@@ -681,10 +671,10 @@ def main():
     projects_button(f)
     readme()
     # Icon licences
-    notice = (ICONS / "LICENSE-lucide.txt").read_text(encoding="utf-8")
+    notice = (ICONS / "LICENSE-octicons.txt").read_text(encoding="utf-8")
     (ASSETS / "ICON-CREDITS.txt").write_text(
         "Brand logos: Simple Icons (CC0 1.0). Each logo remains the trademark of its owner.\n"
-        "Line icons: Lucide, licence below.\n\n" + notice, encoding="utf-8", newline="\n")
+        "Other icons: GitHub Octicons, licence below.\n\n" + notice, encoding="utf-8", newline="\n")
     files = list(ASSETS.glob("*.svg"))
     print(f"{len(files)} images, {sum(x.stat().st_size for x in files) // 1024} KB, {len(PROJECTS)} projects")
 
